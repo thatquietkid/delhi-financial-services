@@ -1,0 +1,41 @@
+/* Marquee.module.css */
+
+.marqueeWrap {
+  overflow: hidden;
+  border-top: 1px solid var(--color-outline-var);
+  border-bottom: 1px solid var(--color-outline-var);
+  background: var(--color-surface-low);
+  padding: 14px 0;
+  user-select: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: marqueeLeft 30s linear infinite;
+}
+.track:hover { animation-play-state: paused; }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 32px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-var);
+  white-space: nowrap;
+  border-right: 1px solid var(--color-outline-var);
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-gold-accent);
+  flex-shrink: 0;
+}

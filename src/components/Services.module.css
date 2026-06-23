@@ -1,0 +1,158 @@
+/* Services.module.css */
+
+.section {
+  padding: 120px 0;
+  background: var(--color-surface-bright);
+}
+
+.inner {}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.preLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin-bottom: var(--space-4);
+  gap: var(--space-2);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+.title em {
+  font-style: italic;
+  color: var(--color-secondary);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--color-outline-var);
+  border: 1px solid var(--color-outline-var);
+}
+
+/* Card */
+.card {
+  position: relative;
+  background: var(--color-surface-lowest);
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow: hidden;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.iconWrap {
+  width: 44px;
+  height: 44px;
+  color: var(--color-secondary-light);
+  transition: transform 0.4s var(--ease-out), color 0.3s ease;
+}
+.iconWrap svg {
+  width: 100%;
+  height: 100%;
+}
+.card:hover .iconWrap {
+  color: var(--color-gold-accent);
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.tag {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-outline);
+  background: var(--color-surface-container);
+  padding: 4px 10px;
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-primary);
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+.card:hover .cardTitle { color: var(--color-secondary); }
+
+.cardDesc {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-on-surface-var);
+  flex: 1;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-surface-high);
+  color: var(--color-secondary);
+  transition: gap 0.3s ease;
+}
+.card:hover .cardFooter { gap: 10px; }
+
+.explore {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Animated gold bottom border on hover */
+.borderGlow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-gold-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+.card:hover .borderGlow { transform: scaleX(1); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .section { padding: 80px 0; }
+}

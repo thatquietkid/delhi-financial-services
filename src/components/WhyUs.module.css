@@ -1,0 +1,209 @@
+/* WhyUs.module.css */
+
+.section {
+  padding: 120px 0;
+  background: var(--color-surface-lowest);
+  border-top: 1px solid var(--color-outline-var);
+  border-bottom: 1px solid var(--color-outline-var);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ── Image Column ───────────────────────────────── */
+.imageCol { position: relative; }
+
+.imageFrame { position: relative; }
+
+.frameBorder {
+  position: absolute;
+  inset: -16px;
+  border: 1px solid var(--color-outline-var);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.imageWrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Real meeting room photo */
+.meetingImg {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.92) contrast(1.05);
+}
+
+/* Trust badge */
+.trustBadge {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  background: var(--color-gold-accent);
+  width: 96px;
+  height: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.badgeNum {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+.badgeLabel {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── Content Column ─────────────────────────────── */
+.contentCol {}
+
+.preLabel {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.preLabel::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--color-secondary);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3.5vw, 46px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-5);
+}
+.title em {
+  font-style: italic;
+  color: var(--color-secondary);
+}
+
+.lead {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--color-on-surface-var);
+  margin-bottom: var(--space-10);
+  border-left: 2px solid var(--color-outline-var);
+  padding-left: var(--space-5);
+}
+
+/* Pillars list */
+.pillars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+.pillar {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.pillarCheck {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(197, 160, 89, 0.12);
+  border: 1px solid var(--color-secondary-light);
+  color: var(--color-secondary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pillarTitle {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-primary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pillarDesc {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-on-surface-var);
+}
+
+/* CTA */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--color-primary-container);
+  color: var(--color-on-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-primary-container);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    gap 0.3s ease;
+}
+.cta:hover {
+  background: var(--color-gold-accent);
+  border-color: var(--color-gold-accent);
+  color: var(--color-primary);
+  gap: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .imageCol { order: 2; }
+  .contentCol { order: 1; }
+  .trustBadge { right: 10px; bottom: -14px; }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 80px 0; }
+  .inner { gap: 48px; }
+}

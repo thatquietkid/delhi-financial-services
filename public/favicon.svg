@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" fill="#0a1f44"/>
+  <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle"
+    font-family="serif" font-weight="700" font-size="14" fill="#C5A059" letter-spacing="1">
+    DFS
+  </text>
+</svg>
